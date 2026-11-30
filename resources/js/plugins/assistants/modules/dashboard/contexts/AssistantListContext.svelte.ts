@@ -69,6 +69,8 @@ export type AssistantListFilter = {
     is_favorite?: boolean;
     release_stage?: string[];
     shared_with_user?: boolean;
+    /** Creator-scoped on the backend: only the user's own submissions match. */
+    review_status?: string[];
 };
 
 /** Nested JSON:API filter values, e.g. `filter[assistant_category][text]=x`. */
@@ -208,6 +210,10 @@ export class AssistantListContext {
 
         if (this.filter.release_stage?.length) {
             out['release_stage'] = this.filter.release_stage.join(',');
+        }
+
+        if (this.filter.review_status?.length) {
+            out['review_status'] = this.filter.review_status.join(',');
         }
 
         if (this.filter.shared_with_user !== undefined) {

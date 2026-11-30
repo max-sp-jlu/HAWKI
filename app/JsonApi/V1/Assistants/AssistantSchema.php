@@ -84,6 +84,7 @@ class AssistantSchema extends Schema
             AssistantNameFilter::make(),
             AssistantFavoriteFilter::make(),
             AssistantSharedWithUserFilter::make(),
+            AssistantReviewStatusFilter::make(),
             WhereIn::make('release_stage')->delimiter(','),
             Where::make('handle')->singular(),
         ];
